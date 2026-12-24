@@ -11,6 +11,6 @@ export default class HexletCode {
   ): string {
     const form = new Form(template);
     build(form);
-    return new Tag("form", { action: url, method }, form.toString()).toString();
+    return new Tag("form", { method, action: url }, form.toString()).toString();
   }
 }

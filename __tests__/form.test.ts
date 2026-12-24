@@ -5,12 +5,12 @@ const template = { name: "rob", job: "hexlet", gender: "m" };
 
 test("renders an empty POST form with the default action", () => {
   const form = HexletCode.formFor(template, {}, () => {});
-  expect(form).toBe('<form action="#" method="post"></form>');
+  expect(form).toBe('<form method="post" action="#"></form>');
 });
 
 test("uses the supplied URL as the form action", () => {
   const form = HexletCode.formFor(template, { url: "/users" }, () => {});
-  expect(form).toBe('<form action="/users" method="post"></form>');
+  expect(form).toBe('<form method="post" action="/users"></form>');
 });
 
 test("renders text and textarea fields in call order", () => {
@@ -19,7 +19,7 @@ test("renders text and textarea fields in call order", () => {
     f.input("job", { as: "textarea" });
   });
   expect(form).toBe(
-    '<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob"><label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea></form>',
+    '<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob"><label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea></form>',
   );
 });
 
@@ -29,7 +29,7 @@ test("applies extra attributes only to the requested input", () => {
     f.input("job");
   });
   expect(form).toBe(
-    '<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><input name="job" type="text" value="hexlet"></form>',
+    '<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value="rob" class="user-input"><label for="job">Job</label><input name="job" type="text" value="hexlet"></form>',
   );
 });
 
@@ -38,7 +38,7 @@ test("overrides textarea dimensions", () => {
     f.input("job", { as: "textarea", rows: 50, cols: 50 }),
   );
   expect(form).toBe(
-    '<form action="#" method="post"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>',
+    '<form method="post" action="#"><label for="job">Job</label><textarea cols="50" rows="50" name="job">hexlet</textarea></form>',
   );
 });
 
@@ -66,7 +66,7 @@ test.each([
   });
   expect(form).toBe(
     [
-      '<form action="#" method="post">',
+      '<form method="post" action="#">',
       '<label for="name">Name</label><input name="name" type="text" value="rob">',
       '<label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea>',
       `<input type="submit" value="${expected}"></form>`,
@@ -80,6 +80,6 @@ test("keeps label options separate from field attributes", () => {
     f.submit();
   });
   expect(form).toBe(
-    '<form action="#" method="post"><label for="job" class="label-lg">Profession</label><input name="job" type="text" value="hexlet"><input type="submit" value="Save"></form>',
+    '<form method="post" action="#"><label for="job" class="label-lg">Profession</label><input name="job" type="text" value="hexlet"><input type="submit" value="Save"></form>',
   );
 });
