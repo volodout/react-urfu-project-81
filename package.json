@@ -6,7 +6,11 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
+    "lint": "oxlint src __tests__ vitest.config.ts && oxfmt --check src __tests__ vitest.config.ts",
+    "lint-fix": "oxlint --fix src __tests__ vitest.config.ts && oxfmt --write src __tests__ vitest.config.ts"
   },
   "repository": {
     "type": "git",
@@ -20,6 +24,11 @@
   ],
   "private": true,
   "devDependencies": {
-    "typescript": "5.9.3"
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^4.1.12",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.12"
   }
 }

@@ -1,21 +1,32 @@
 const voidTags = new Set([
-  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
-  'link', 'meta', 'source', 'track', 'wbr',
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
 ]);
 
 export default class Tag {
   constructor(
     private readonly name: string,
     private readonly attributes: Record<string, string | number> = {},
-    private readonly content = '',
+    private readonly content = "",
   ) {}
 
   toString(): string {
     const attributes = Object.entries(this.attributes).map(([name, value]) => {
-      const escapedValue = String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+      const escapedValue = String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
       return `${name}="${escapedValue}"`;
     });
-    const openingTag = `<${[this.name, ...attributes].join(' ')}>`;
+    const openingTag = `<${[this.name, ...attributes].join(" ")}>`;
 
     if (voidTags.has(this.name.toLowerCase())) {
       return openingTag;
