@@ -1,14 +1,16 @@
+import Form from "./form.js";
 import Tag from "./tag.js";
 
 export { Tag };
 
 export default class HexletCode {
-  static formFor<T extends object>(
-    _template: T,
-    { url = "#" }: { url?: string },
-    build: (form: object) => void,
+  static formFor(
+    template: object,
+    { url = "#", method = "post" }: { url?: string; method?: string },
+    build: (form: Form) => void,
   ): string {
-    build({});
-    return new Tag("form", { action: url, method: "post" }).toString();
+    const form = new Form(template);
+    build(form);
+    return new Tag("form", { action: url, method }, form.toString()).toString();
   }
 }
