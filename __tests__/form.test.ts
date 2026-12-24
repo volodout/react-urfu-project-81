@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import HexletCode from "../src/index.js";
+import HexletCode from "@hexlet/code";
 
 const template = { name: "rob", job: "hexlet", gender: "m" };
 

@@ -17,10 +17,11 @@
     "url": "ssh://git@ssh.github.com:443/volodout/react-urfu-project-81.git"
   },
   "type": "module",
-  "exports": "./dist/index.js",
+  "exports": "./src/index.ts",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "private": true,
   "devDependencies": {
